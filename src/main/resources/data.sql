@@ -13,6 +13,13 @@ insert into user_account (email, display_name, role, created_at) values
     ('wrx75984@student.wroclaw.merito.pl', 'Karol Kuźniak', 'USER', current_timestamp),
     ('trzecia_osoba@student.wroclaw.merito.pl', 'Trzecia Osoba', 'USER', current_timestamp);
 
+-- ===== LAB 02 · line =====
+
+INSERT INTO line (number, description, transport_mode, active)
+VALUES
+    ('7', 'Linia tramwajowa 7', 'TRAM', true),
+    ('10', 'Linia tramwajowa 10', 'TRAM', true),
+    ('145', 'Linia autobusowa 145', 'BUS', true);
 
 
 -- ===== LAB 02 · vehicle =====
@@ -24,22 +31,13 @@ INSERT INTO vehicle (
     active,
     latitude,
     longitude,
-    last_position_update
+    last_position_update,
+    line_id
 )
 VALUES
-    ('2201', 'TRAM', 200, true, 51.110000, 17.030000, '2026-10-24 14:30:00'),
-    ('2202', 'TRAM', 180, true, 51.112000, 17.045000, '2026-10-24 14:31:00'),
-    ('8101', 'BUS', 100, true, 51.098000, 17.037000, '2026-10-24 14:28:00');
-
-
-
--- ===== LAB 02 · line =====
-
-INSERT INTO line (number, description, transport_mode, active)
-VALUES
-    ('7', 'Linia tramwajowa 7', 'TRAM', true),
-    ('10', 'Linia tramwajowa 10', 'TRAM', true),
-    ('145', 'Linia autobusowa 145', 'BUS', true);
+    ('2201', 'TRAM', 200, true, 51.110000, 17.030000, '2026-10-24 14:30:00', 1),
+    ('2202', 'TRAM', 180, true, 51.112000, 17.045000, '2026-10-24 14:31:00', 2),
+    ('8101', 'BUS', 100, true, 51.098000, 17.037000, '2026-10-24 14:28:00', 3);
 
 
 -- ===== LAB 02 · stop =====

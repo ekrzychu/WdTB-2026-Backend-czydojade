@@ -1,6 +1,8 @@
 package pl.wsb.czydojade.transport.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "line")
@@ -22,6 +24,9 @@ public class Line {
 
     @Column(name = "active", nullable = false)
     private Boolean active;
+
+    @OneToMany(mappedBy = "line")
+    private List<Vehicle> vehicles = new ArrayList<>();
 
     protected Line() {
     }
@@ -53,4 +58,6 @@ public class Line {
     public Boolean getActive() {
         return active;
     }
+
+    public List<Vehicle> getVehicles() { return vehicles; }
 }

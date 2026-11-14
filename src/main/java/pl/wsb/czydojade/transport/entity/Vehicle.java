@@ -31,19 +31,24 @@ public class Vehicle {
     @Column(name = "last_position_update")
     private LocalDateTime lastPositionUpdate;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "line_id")
+    private Line line;
+
     protected Vehicle() {
     }
 
     public Vehicle(String fleetNumber, TransportMode transportMode,
                    Integer capacity, Boolean active,
                    Coordinates currentPosition,
-                   LocalDateTime lastPositionUpdate) {
+                   LocalDateTime lastPositionUpdate, Line line) {
         this.fleetNumber = fleetNumber;
         this.transportMode = transportMode;
         this.capacity = capacity;
         this.active = active;
         this.currentPosition = currentPosition;
         this.lastPositionUpdate = lastPositionUpdate;
+        this.line = line;
     }
 
     public Long getId() {
@@ -73,4 +78,6 @@ public class Vehicle {
     public LocalDateTime getLastPositionUpdate() {
         return lastPositionUpdate;
     }
+
+    public Line getLine() { return  line; }
 }
