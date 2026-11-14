@@ -47,3 +47,15 @@ VALUES
     ('ST001', 'Rynek', true, 51.110000, 17.030000),
     ('ST002', 'Plac Grunwaldzki', true, 51.111000, 17.062000),
     ('ST003', 'Dworzec Główny', true, 51.098000, 17.037000);
+
+
+-- ===== LAB 03 · line_stop =====
+-- line_id: 1 = linia 7, 2 = linia 10, 3 = linia 145
+-- stop_id: 1 = Rynek, 2 = Plac Grunwaldzki, 3 = Dworzec Główny
+
+INSERT INTO line_stop (line_id, stop_id, direction, stop_order)
+VALUES
+    (1, 1, 'Klecina', 1),
+    (1, 3, 'Klecina', 2),
+    (2, 1, 'Biskupin', 1),
+    (3, 2, 'Sępolno', 1);
