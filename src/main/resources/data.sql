@@ -59,3 +59,23 @@ VALUES
     (1, 3, 'Klecina', 2),
     (2, 1, 'Biskupin', 1),
     (3, 2, 'Sępolno', 1);
+
+
+-- ===== LAB 03 · vehicle_status =====
+-- vehicle_id: 1 = 2201, 2 = 2202, 3 = 8101 (każdy pojazd najwyżej raz)
+
+INSERT INTO vehicle_status (vehicle_id, delay_seconds, measured_at, source)
+VALUES
+    (1, 120, '2026-10-24 14:30:00', 'GPS'),
+    (2, 0,   '2026-10-24 14:31:00', 'GPS'),
+    (3, 300, '2026-10-24 14:28:00', 'MPK_API');
+
+
+-- ===== LAB 03 · favorite_line =====
+-- user_account_id: 5 = Krzysztof, 6 = Karol; line_id: 1 = 7, 3 = 145
+
+INSERT INTO favorite_line (user_account_id, line_id, created_at, notify_on_delay)
+VALUES
+    (5, 1, current_timestamp, true),
+    (6, 3, current_timestamp, true),
+    (6, 1, current_timestamp, false);
