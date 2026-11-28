@@ -8,4 +8,6 @@ import java.util.List;
 public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
 
     List<Vehicle> findByLine_Number(String number);
+
+    List<Vehicle> findByLine_NumberOrderByFleetNumberAsc(String number);
 }
